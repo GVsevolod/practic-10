@@ -1,0 +1,24 @@
+n = 150
+found = False  # флаг: нашли ли нужные числа
+
+for a in range(1, n + 1):
+    for b in range(a, n + 1):        # b начинается с a — чтобы не проверять одни и те же наборы
+        for c in range(b, n + 1):
+            for d in range(c, n + 1):
+                s = a**5 + b**5 + c**5 + d**5   # сумма пятых степеней четырёх чисел
+                for e in range(d, n + 1):       # пятый цикл — ищем число e
+                    if e**5 > s:                # дальше степени только растут, искать смысла нет
+                        break
+                    if e**5 == s:               # нашли: сумма сама является 5-й степенью
+                        print("a =", a, "b =", b, "c =", c, "d =", d, "e =", e)
+                        print("Сумма =", a + b + c + d + e)
+                        found = True
+                        break                   # выходим из цикла по e
+                if found:
+                    break                       # выходим из цикла по d
+            if found:
+                break                           # выходим из цикла по c
+        if found:
+            break                               # выходим из цикла по b
+    if found:
+        break                                   # выходим из цикла по a
